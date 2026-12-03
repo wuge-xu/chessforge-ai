@@ -1,0 +1,9 @@
+{
+  "name": "chessforge-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Xiangqi (Chinese Chess) & International Chess AI Blunder Reviewer and Endgame Trainer",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs"
+  }
+}

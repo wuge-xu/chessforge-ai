@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChessForge AI — 中国象棋 &amp; 国际象棋 AI 复盘与残局训练器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>♟️ ChessForge AI · 象棋 &amp; 国象复盘训练器</h1>
+      <p>中国象棋 (9×10) + 国际象棋 (8×8) FEN 实时局面评估 · 漏着分析 · 经典残局特训</p>
+    </div>
+    <div class="tabs">
+      <button id="tabXiangqi" class="active" type="button">中国象棋 (Xiangqi)</button>
+      <button id="tabChess" type="button">国际象棋 (Chess)</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>
+        <span id="boardTitle">中国象棋棋盘 (9×10)</span>
+        <span id="turnBadge" style="font-size:12px;color:var(--cyan);"></span>
+      </h2>
+      <div class="puzzle-row" id="puzzleButtons"></div>
+      <div id="boardGrid" class="board-grid"></div>
+      <div style="margin-top:10px;display:flex;gap:8px;">
+        <input id="fenInput" type="text" placeholder="粘贴自定义 FEN 棋谱..." />
+        <button id="btnEvalFen" class="primary" type="button">评估局面</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span>AI 教练局面诊断 &amp; 残局提示</span></h2>
+      <div class="stat-bar">
+        <div class="stat"><strong id="evalCp">0</strong><span>局面分 (Centipawns)</span></div>
+        <div class="stat"><strong id="evalAdv">均势</strong><span>局势判断</span></div>
+        <div class="stat"><strong id="pieceRatio">-</strong><span>双方子力数</span></div>
+      </div>
+
+      <div id="coachBox" style="background:#0c1320;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13px;line-height:1.6;">
+      </div>
+
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="btnShowSolution" type="button">查看残局正解</button>
+        <button id="btnCopyReport" type="button">复制复盘报告 (Markdown)</button>
+      </div>
+      <div id="solutionBox" style="margin-top:10px;font-size:13px;color:var(--green);"></div>
+
+      <div class="pro-box">
+        <strong>🔥 Pro 深度复盘 &amp; 1对1 棋谱精批服务</strong>
+        <p style="margin:6px 0 10px;font-size:12.5px;color:var(--muted);">
+          需要整局 PGN / 象棋棋谱逐着漏着标注、专属开局飞刀库，或定制棋类教学/Bot 脚本？
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="https://github.com/wuge-xu/chessforge-ai" target="_blank" style="text-decoration:none;">
+            <button type="button">GitHub 开源主页</button>
+          </a>
+          <button id="btnUnlockPro" class="primary" type="button">获取 Pro / 定制复盘 (¥9.9起)</button>
+        </div>
+        <div id="proMsg" style="margin-top:8px;font-size:12px;color:var(--gold);"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
